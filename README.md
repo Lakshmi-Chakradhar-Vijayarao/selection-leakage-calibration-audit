@@ -33,3 +33,15 @@ that value *below* the null interval, which is the reading the submission
 keeps. It does not contain any of the claims later withdrawn.
 
 The only GPU-dependent step is shipped as a cached array; every check runs on CPU.
+
+## Citation
+
+```bibtex
+@misc{vijayarao2026datareuse,
+  title  = {Data Reuse, Not Selection: A Code-Verified Audit of Optimism in Hidden-State Hallucination-Detection Pipelines},
+  author = {Vijayarao, Lakshmi Chakradhar},
+  year   = {2026},
+  note   = {NeurIPS 2026 Workshop on Trustworthy AI Evaluation},
+  doi    = {10.5281/zenodo.23624980}
+}
+```
