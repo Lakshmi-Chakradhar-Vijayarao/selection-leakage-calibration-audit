@@ -1,0 +1,116 @@
+{
+ "n_pairs": 25,
+ "note": "Qwen2.5-7B minus Mistral-7B, paired by sample; post hoc",
+ "quantities": {
+  "gap_auroc": {
+   "qwen_mean": 0.013307492325864461,
+   "mistral_mean": 0.006753322854534013,
+   "paired_diff_mean": 0.006554169471330448,
+   "paired_diff_ci_95": [
+    0.003366913262789026,
+    0.00974142567987187
+   ],
+   "excludes_zero": true
+  },
+  "B_auroc": {
+   "qwen_mean": 0.06781831031979203,
+   "mistral_mean": 0.06503004790518677,
+   "paired_diff_mean": 0.00278826241460527,
+   "paired_diff_ci_95": [
+    -0.0018331359215904546,
+    0.0074096607508009945
+   ],
+   "excludes_zero": false
+  },
+  "gap_brier": {
+   "qwen_mean": 0.009821743364325173,
+   "mistral_mean": 0.0035250064743075054,
+   "paired_diff_mean": 0.006296736890017667,
+   "paired_diff_ci_95": [
+    0.004686010802363284,
+    0.00790746297767205
+   ],
+   "excludes_zero": true
+  },
+  "B_brier": {
+   "qwen_mean": 0.0302215176372025,
+   "mistral_mean": 0.024111979648641823,
+   "paired_diff_mean": 0.006109537988560677,
+   "paired_diff_ci_95": [
+    0.0029618877082303926,
+    0.009257188268890961
+   ],
+   "excludes_zero": true
+  },
+  "gap_reliability": {
+   "qwen_mean": 0.006526077903935647,
+   "mistral_mean": 0.0037707313540583454,
+   "paired_diff_mean": 0.002755346549877302,
+   "paired_diff_ci_95": [
+    0.001886531058099493,
+    0.0036241620416551114
+   ],
+   "excludes_zero": true
+  },
+  "B_reliability": {
+   "qwen_mean": 0.008051872836493893,
+   "mistral_mean": 0.007263287281029242,
+   "paired_diff_mean": 0.0007885855554646518,
+   "paired_diff_ci_95": [
+    -0.000822884991309286,
+    0.0024000561022385894
+   ],
+   "excludes_zero": false
+  },
+  "gap_ece": {
+   "qwen_mean": 0.014763448234997976,
+   "mistral_mean": 0.014097839952361737,
+   "paired_diff_mean": 0.0006656082826362394,
+   "paired_diff_ci_95": [
+    -0.0017129249460332897,
+    0.0030441415113057683
+   ],
+   "excludes_zero": false
+  },
+  "B_ece": {
+   "qwen_mean": 0.014620794117498196,
+   "mistral_mean": 0.015074643148988088,
+   "paired_diff_mean": -0.00045384903148989206,
+   "paired_diff_ci_95": [
+    -0.004987911098360204,
+    0.004080213035380419
+   ],
+   "excludes_zero": false
+  },
+  "risk_30": {
+   "qwen_mean": 0.015369494238298045,
+   "mistral_mean": 0.00867807680404451,
+   "paired_diff_mean": 0.006691417434253534,
+   "paired_diff_ci_95": [
+    0.0023266406525218556,
+    0.011056194215985212
+   ],
+   "excludes_zero": true
+  },
+  "risk_50": {
+   "qwen_mean": 0.01510074133952722,
+   "mistral_mean": 0.008523720572241333,
+   "paired_diff_mean": 0.006577020767285887,
+   "paired_diff_ci_95": [
+    0.0029987864162513713,
+    0.010155255118320402
+   ],
+   "excludes_zero": true
+  },
+  "risk_70": {
+   "qwen_mean": 0.013211482167297657,
+   "mistral_mean": 0.006150858772670528,
+   "paired_diff_mean": 0.007060623394627129,
+   "paired_diff_ci_95": [
+    0.004622247966862267,
+    0.009498998822391991
+   ],
+   "excludes_zero": true
+  }
+ }
+}

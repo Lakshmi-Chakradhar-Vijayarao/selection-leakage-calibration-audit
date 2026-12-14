@@ -758,6 +758,46 @@ if "tab:population" in TEX or "sec:population" in TEX:
     det = json.load(open(R / "triviaqa_extraction_determinism.json"))
     check("  identical-answer share (%)", 100 * det["identical_answer_share"], "{:.1f}")
 
+# ── Population level, second family: Qwen2.5-7B (122, 123, 127) ───────────
+if "tab:population-qwen" in TEX:
+    print("\nPopulation level, Qwen2.5-7B (123, 127):")
+    qp = json.load(open(R / "population_qwen7b_triviaqa.json"))
+    assert qp["n_samples"] == 25, "Qwen population result is not the 25-sample run"
+    QQ = qp["quantities"]
+    for _m in ("auroc", "brier", "reliability", "ece"):
+        for _k in (f"gap_{_m}", f"B_{_m}"):
+            check(f"  Qwen {_k} mean", QQ[_k]["population_mean"], "{:+.4f}")
+            for _v in QQ[_k]["population_ci_95"]:
+                check(f"  Qwen {_k} CI bound", _v, "{:+.4f}")
+    for _c in ("30", "50", "70"):
+        check(f"  Qwen risk_{_c} mean", QQ[f"risk_{_c}"]["population_mean"], "{:+.4f}")
+        for _v in QQ[f"risk_{_c}"]["population_ci_95"]:
+            check(f"  Qwen risk_{_c} CI bound", _v, "{:+.4f}")
+    check("  Qwen risk_50 per 100 answered", 100 * QQ["risk_50"]["population_mean"], "{:.2f}")
+    for _v in QQ["risk_50"]["population_ci_95"]:
+        check("  Qwen risk_50 CI per 100", 100 * _v, "{:.2f}")
+    check("  Qwen B on AUROC", QQ["B_auroc"]["population_mean"], "{:+.3f}")
+    for _k in ("gap_auroc", "gap_ece", "risk_50"):
+        checks += 1
+        _ok = QQ[_k]["population_established"]
+        print(f"  {'OK  ' if _ok else 'FAIL'}  Qwen {_k} interval excludes zero (pre-set D4 rule)")
+        if not _ok:
+            failures.append(f"Qwen {_k}: main.tex says the interval excludes zero; 123 disagrees")
+    checks += 1
+    _none = all(QQ[k]["share_samples_corrected_established"] == 0
+                for k in QQ if k.startswith(("gap_", "risk_")))
+    print(f"  {'OK  ' if _none else 'FAIL'}  Qwen: corrected single-sample test establishes no reuse cost")
+    if not _none:
+        failures.append("Qwen: corrected single-sample test establishes a reuse cost; main.tex says none")
+    pr = json.load(open(R / "population_qwen7b_vs_mistral_paired.json"))["quantities"]
+    for _k in ("gap_auroc", "gap_ece"):
+        check(f"  paired {_k} diff", pr[_k]["paired_diff_mean"], "{:+.4f}")
+        for _v in pr[_k]["paired_diff_ci_95"]:
+            check(f"  paired {_k} CI bound", _v, "{:+.4f}")
+    check("  paired risk_50 diff per 100", 100 * pr["risk_50"]["paired_diff_mean"], "{:+.2f}")
+    for _v in pr["risk_50"]["paired_diff_ci_95"]:
+        check("  paired risk_50 CI per 100", 100 * _v, "{:+.2f}")
+
 # ── HaluEval replication, reproduced by 122 ────────────────────────────────
 if "+0.0112" in TEX:
     print("\nHaluEval replication (122):")

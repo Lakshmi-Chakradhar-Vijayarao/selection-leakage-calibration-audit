@@ -34,6 +34,20 @@ keeps. It does not contain any of the claims later withdrawn.
 
 The only GPU-dependent step is shipped as a cached array; every check runs on CPU.
 
+## Second model family at population level (Qwen2.5-7B)
+
+The population study was repeated with Qwen2.5-7B-Instruct on the same 25
+samples of 700 TriviaQA questions (same instruction text in Qwen's chat
+template, greedy decoding, 32-token limit, identical label rule; 28 layers).
+
+- `kaggle_runs/triviaqa-qwen7b/` — the extraction kernel (question ids embedded).
+- `kaggle_runs/run_population_pipeline_qwen7b.sh` — download, audit (`122`), population (`123`), paired comparison (`127`).
+- `results/audit_qwen7b_triviaqa_{0..24}.npz`, `results/population_qwen7b_triviaqa.json` — per-sample audits and the population table.
+- `results/triviaqa_qwen7b_answers.json.gz`, `results/triviaqa_qwen7b_kaggle_meta.json` — every generated answer with its label, and the run metadata.
+- `127_cross_family_paired.py` → `results/population_qwen7b_vs_mistral_paired.json` — checks the two families saw identical questions, then the paired Qwen − Mistral differences (a comparison not planned before the run).
+
+Hidden-state shards (about 3 GB) are not shipped; re-run the kernel to regenerate them.
+
 ## Citation
 
 ```bibtex
