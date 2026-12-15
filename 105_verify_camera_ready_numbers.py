@@ -211,12 +211,17 @@ for metric in ["reliability", "ece_10_width", "smooth_calibration_error",
     # Table 'Placebo control' is written to 5 decimals; checking at 4 would
     # pass on unrelated 4-decimal matches elsewhere in the document.
     m = pc[metric]
-    check(f"  {metric} gap@selected", m["gap_at_selected_layer"]["mean"], "{:+.5f}")
-    check(f"  {metric} placebo", m["placebo_gap_all_layer_mean"]["mean"], "{:+.5f}")
+    # The table signs every row so that positive = worse on held-out data. The
+    # JSON stores resolution as clean - leaky (positive = better held out), so
+    # its row is printed with the sign flipped and the interval ends swapped.
+    sg = -1 if metric == "resolution" else 1
+    check(f"  {metric} gap@selected", sg * m["gap_at_selected_layer"]["mean"], "{:+.5f}")
+    check(f"  {metric} placebo", sg * m["placebo_gap_all_layer_mean"]["mean"], "{:+.5f}")
     inc = m["selection_specific_increment_vs_all_layer_mean"]
-    check(f"  {metric} selection-specific", inc["mean"], "{:+.5f}")
-    check(f"  {metric} increment lo", inc["bca_95ci"][0], "{:+.5f}")
-    check(f"  {metric} increment hi", inc["bca_95ci"][1], "{:+.5f}")
+    lo, hi = sorted((sg * inc["bca_95ci"][0], sg * inc["bca_95ci"][1]))
+    check(f"  {metric} selection-specific", sg * inc["mean"], "{:+.5f}")
+    check(f"  {metric} increment lo", lo, "{:+.5f}")
+    check(f"  {metric} increment hi", hi, "{:+.5f}")
 
 # The 57%/43% selection-vs-reuse split was WITHDRAWN: the increment does not
 # clear its mechanical null (110). Guard the withdrawal rather than the claim.
