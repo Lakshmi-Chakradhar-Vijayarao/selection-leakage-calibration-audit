@@ -2,6 +2,8 @@
 
 [![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23624980.svg)](https://doi.org/10.5281/zenodo.23624980) [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23624982.svg)](https://doi.org/10.5281/zenodo.23624982)
 
+**Extended version.** This code also backs *Fit Here, Report There: Optimism from Reused Selection Data in Hidden-State Hallucination Probes and Their Separability Ceilings* (preprint, December 2026, [doi:10.5281/zenodo.25339896](https://doi.org/10.5281/zenodo.25339896)), which extends the workshop paper below.
+
 Paper: *Data Reuse, Not Selection: A Code-Verified Audit of Optimism in Hidden-State Hallucination-Detection Pipelines* — accepted at the NeurIPS 2026 Workshop on Trustworthy AI Evaluation. Preprint: https://doi.org/10.5281/zenodo.23624980
 
 
@@ -15,6 +17,7 @@ Entry points:
   those are produced by `95`–`97` and are checkable directly against their JSONs.
 - `PROVENANCE_LOG.md` — per-number correction history.
 - `EXTENDED_TECHNICAL_DETAIL.md` — derivations and factorial tables.
+- Top-level scripts `95_…py` to `127_…py` — the later analyses (calibration bridge, selective prediction, null and power checks, the population study). They stay at the top level because `REPRODUCE.md` and the papers cite them by these paths; earlier scripts are in `code/`.
 
 ## Which paper this archive accompanies
 
